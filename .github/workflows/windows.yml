@@ -1,0 +1,23 @@
+name: Windows x64
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build the setup
+        shell: cmd
+        run: call compiler.cmd
+      - name: Test profiles and log detection
+        shell: cmd
+        run: call tests\run.cmd

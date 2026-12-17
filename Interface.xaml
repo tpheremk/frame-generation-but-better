@@ -1,0 +1,191 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="frame generation but better" Width="704" Height="482" WindowStyle="None" ResizeMode="CanMinimize"
+ WindowStartupLocation="CenterScreen" Background="#37294A" Foreground="#F7E9FF" FontFamily="Segoe UI" FontSize="14"
+ TextOptions.TextFormattingMode="Ideal" UseLayoutRounding="True">
+ <Window.Resources>
+  <FontFamily x:Key="Hand">pack://application:,,,/art/#Encre FR</FontFamily>
+  <SolidColorBrush x:Key="Pink" Color="#EEB1D1"/>
+  <SolidColorBrush x:Key="Soft" Color="#DBCAE8"/>
+  <SolidColorBrush x:Key="Line" Color="#816A98"/>
+  <SolidColorBrush x:Key="Ink" Color="#2A143B"/>
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="#F7E9FF"/><Setter Property="Background" Value="#48345B"/>
+   <Setter Property="BorderBrush" Value="#A589C1"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="FontFamily" Value="{StaticResource Hand}"/><Setter Property="FontSize" Value="23"/><Setter Property="FontWeight" Value="Bold"/>
+   <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="Button">
+     <Grid Background="Transparent">
+      <Border Margin="2,4,0,0" CornerRadius="9" Background="#21152F"/>
+      <Border x:Name="Sticker" Margin="0,2,2,2" CornerRadius="9" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
+       <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
+       <Grid>
+        <Border x:Name="Glaze" CornerRadius="8" Background="White" Opacity="0"/>
+        <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+       </Grid>
+      </Border>
+     </Grid>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+       <Setter TargetName="Glaze" Property="Opacity" Value=".09"/>
+       <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Sticker" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="-1.6" Duration="0:0:0.11"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+       <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Sticker" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="0" Duration="0:0:0.10"/></Storyboard></BeginStoryboard></Trigger.ExitActions>
+      </Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="Sticker" Property="Margin" Value="2,4,0,0"/><Setter TargetName="Glaze" Property="Opacity" Value=".19"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Sticker" Property="BorderThickness" Value="2"/><Setter TargetName="Sticker" Property="BorderBrush" Value="#FFE4A9"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".47"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="{StaticResource Pink}"/><Setter Property="BorderBrush" Value="#FFD6EA"/>
+   <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+  </Style>
+  <Style x:Key="Note" TargetType="TextBlock">
+   <Setter Property="Foreground" Value="{StaticResource Soft}"/><Setter Property="FontSize" Value="13"/>
+  </Style>
+  <Style x:Key="Title" TargetType="TextBlock">
+   <Setter Property="FontFamily" Value="{StaticResource Hand}"/><Setter Property="FontWeight" Value="Bold"/><Setter Property="FontSize" Value="26"/>
+  </Style>
+  <Style x:Key="Card" TargetType="Border">
+   <Setter Property="Background" Value="#312440"/><Setter Property="CornerRadius" Value="13"/>
+   <Setter Property="BorderBrush" Value="{StaticResource Line}"/><Setter Property="BorderThickness" Value="1"/>
+  </Style>
+  <Style TargetType="ToolTip">
+   <Setter Property="Background" Value="#281C38"/><Setter Property="BorderBrush" Value="#A589C1"/>
+   <Setter Property="Foreground" Value="White"/><Setter Property="Padding" Value="10,6"/><Setter Property="FontSize" Value="13"/>
+  </Style>
+  <Style TargetType="CheckBox">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+   <Setter Property="Template"><Setter.Value>
+    <ControlTemplate TargetType="CheckBox">
+     <Grid Background="Transparent">
+      <ContentPresenter VerticalAlignment="Center" Margin="0,0,58,0"/>
+      <Border Name="Track" HorizontalAlignment="Right" VerticalAlignment="Center" Width="48" Height="27" CornerRadius="14" Background="#49375E" BorderBrush="#AB90C5" BorderThickness="1">
+       <Ellipse Name="Thumb" Height="19" Width="19" Margin="3,0" Fill="#E3D0F6" HorizontalAlignment="Left"/>
+      </Border>
+     </Grid>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsChecked" Value="True"><Setter TargetName="Track" Property="Background" Value="{StaticResource Pink}"/><Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/><Setter TargetName="Thumb" Property="Fill" Value="{StaticResource Ink}"/></Trigger>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Track" Property="BorderBrush" Value="White"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Track" Property="BorderBrush" Value="#FFE4A9"/><Setter TargetName="Track" Property="BorderThickness" Value="2"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".6"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate>
+   </Setter.Value></Setter>
+  </Style>
+  <Style TargetType="RadioButton">
+   <Setter Property="FontFamily" Value="{StaticResource Hand}"/><Setter Property="FontSize" Value="30"/>
+   <Setter Property="FontWeight" Value="Bold"/><Setter Property="Foreground" Value="#F7E9FF"/>
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+   <Setter Property="Template"><Setter.Value>
+    <ControlTemplate TargetType="RadioButton">
+     <Border Name="Tile" CornerRadius="9" Background="#49375E" BorderBrush="#806595" BorderThickness="1" Margin="4,0">
+      <Grid>
+       <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+       <Path Name="Tick" Visibility="Hidden" Stroke="#43234B" StrokeThickness="1.8"
+         Data="M0,4 L3,7 L10,0" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,9,10,0"/>
+      </Grid>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tile" Property="Background" Value="#634977"/></Trigger>
+      <Trigger Property="IsChecked" Value="True">
+       <Setter TargetName="Tile" Property="Background" Value="{StaticResource Pink}"/>
+       <Setter TargetName="Tile" Property="BorderBrush" Value="#FFD6EA"/>
+       <Setter TargetName="Tick" Property="Visibility" Value="Visible"/>
+       <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      </Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Tile" Property="BorderBrush" Value="#FFE4A9"/><Setter TargetName="Tile" Property="BorderThickness" Value="2"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".6"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate>
+   </Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Quiet" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/>
+   <Setter Property="Foreground" Value="#F7E9FF"/><Setter Property="FontSize" Value="20"/>
+   <Setter Property="Template"><Setter.Value>
+    <ControlTemplate TargetType="Button">
+     <Border Name="Link" Background="Transparent" CornerRadius="7" BorderThickness="1" BorderBrush="Transparent">
+      <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Link" Property="Background" Value="#30544363"/><Setter Property="Foreground" Value="{StaticResource Pink}"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Link" Property="BorderBrush" Value="#FFE4A9"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".5"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate>
+   </Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <Viewbox Stretch="Uniform">
+  <Grid Width="704" Height="482" Name="Surface" Background="#37294A">
+   <Image Source="pack://application:,,,/art/paper.png" Stretch="UniformToFill" Opacity=".23" ClipToBounds="True"/>
+   <Border BorderBrush="#987CB1" BorderThickness="1" IsHitTestVisible="False"/>
+   <Grid Margin="27,14,27,17">
+    <Grid.RowDefinitions>
+     <RowDefinition Height="57"/><RowDefinition Height="248"/><RowDefinition Height="83"/><RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+    <Grid Name="Header" Background="Transparent">
+     <Border Height="48" HorizontalAlignment="Left" VerticalAlignment="Center">
+      <TextBlock FontFamily="{StaticResource Hand}" FontWeight="Bold" FontSize="32" VerticalAlignment="Center" Margin="0,-2,0,0"><Run Text="frame generation"/><Run Foreground="{StaticResource Pink}" Text=" but better"/></TextBlock>
+     </Border>
+     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Height="36">
+      <Button Name="French" Content="FR" FontSize="20" Width="47" ToolTip="Français" AutomationProperties.Name="Français"/>
+      <Button Name="English" Content="EN" FontSize="20" Width="47" Margin="4,0,0,0" ToolTip="English" AutomationProperties.Name="English"/>
+      <Rectangle Width="1" Fill="#AE90C2" Margin="14,8,14,8"/>
+      <Button Name="Minimize" Style="{StaticResource Quiet}" Width="31"><Path Stroke="#F7E9FF" StrokeThickness="1.7" Data="M0,6 H12" Height="7"/></Button>
+      <Button Name="Quit" Style="{StaticResource Quiet}" Width="31" Margin="5,0,0,0"><Path Stroke="#F7E9FF" StrokeThickness="1.7" Data="M0,0 L10,10 M0,10 L10,0"/></Button>
+     </StackPanel>
+    </Grid>
+    <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,11,0,0" Padding="20,0">
+     <Grid>
+      <Grid.RowDefinitions>
+       <RowDefinition Height="51"/><RowDefinition Height="52"/><RowDefinition Height="57"/><RowDefinition Height="1"/><RowDefinition/>
+      </Grid.RowDefinitions>
+      <TextBlock Name="Heading" Style="{StaticResource Title}" VerticalAlignment="Center" FontSize="27"/>
+      <TextBlock Name="Gpu" HorizontalAlignment="Right" VerticalAlignment="Center" MaxWidth="310" TextTrimming="CharacterEllipsis" Style="{StaticResource Note}"/>
+      <UniformGrid Name="Factors" Grid.Row="1" Rows="1" Columns="5" Margin="-4,0" KeyboardNavigation.DirectionalNavigation="Cycle">
+       <RadioButton Name="X2" Content="×2" GroupName="Multiplier"/>
+       <RadioButton Name="X3" Content="×3" GroupName="Multiplier"/>
+       <RadioButton Name="X4" Content="×4" GroupName="Multiplier"/>
+       <RadioButton Name="X5" Content="×5" GroupName="Multiplier"/>
+       <RadioButton Name="X6" Content="×6" GroupName="Multiplier"/>
+      </UniformGrid>
+      <CheckBox Grid.Row="2" Name="Pause" IsChecked="True">
+       <TextBlock Name="SwitchLabel" Foreground="#F7E9FF" FontSize="15"/>
+      </CheckBox>
+      <Rectangle Grid.Row="3" Fill="#624D78"/>
+      <Grid Grid.Row="4">
+       <StackPanel VerticalAlignment="Center" Margin="0,0,142,1">
+        <TextBlock Name="FolderLabel" Style="{StaticResource Title}" FontSize="23" Margin="0,0,0,2"/>
+        <TextBlock Name="Folder" TextTrimming="CharacterEllipsis" Foreground="{StaticResource Soft}" FontSize="13"/>
+       </StackPanel>
+       <Button Name="SelectFile" Height="43" Width="129" HorizontalAlignment="Right">
+        <TextBlock Name="BrowseLabel" FontSize="21"/>
+       </Button>
+      </Grid>
+     </Grid>
+    </Border>
+    <Grid Grid.Row="2" Margin="2,6,0,5">
+     <Grid.RowDefinitions><RowDefinition Height="32"/><RowDefinition/></Grid.RowDefinitions>
+     <Ellipse Name="Signal" Fill="{StaticResource Pink}" Height="9" Width="9" HorizontalAlignment="Left"/>
+     <TextBlock Name="State" Margin="18,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource Pink}" FontWeight="SemiBold" FontSize="14"/>
+     <Button Name="Details" HorizontalAlignment="Right" Width="85" Style="{StaticResource Quiet}"/>
+     <TextBlock Name="Info" Grid.Row="1" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" LineHeight="19" MaxHeight="39" VerticalAlignment="Top" FontSize="13.5"/>
+     <ProgressBar Name="ProgressLine" Visibility="Collapsed" Grid.Row="1" Height="3" Margin="0,0,0,-3" VerticalAlignment="Bottom"
+       Foreground="{StaticResource Pink}" Background="#57436C" BorderThickness="0" IsIndeterminate="True"/>
+    </Grid>
+    <Grid Grid.Row="3" VerticalAlignment="Top" Height="55">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="136"/><ColumnDefinition Width="149"/><ColumnDefinition Width="*"/><ColumnDefinition Width="300"/></Grid.ColumnDefinitions>
+     <Button Name="Check" Margin="0,4,0,4"><TextBlock Name="CheckLabel" FontSize="22"/></Button>
+     <Button Grid.Column="1" Name="Restore" Style="{StaticResource Quiet}" Margin="10,4,0,4"><TextBlock Name="RestoreLabel" FontSize="22"/></Button>
+     <Button Grid.Column="3" Name="Install" Style="{StaticResource Primary}">
+      <TextBlock Name="InstallLabel" FontSize="27"/>
+     </Button>
+    </Grid>
+   </Grid>
+  </Grid>
+ </Viewbox>
+</Window>
