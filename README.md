@@ -22,6 +22,8 @@ Use **Restore** to revert your changes at any time.
 
 ### Compatibility
 
+This tool does not yet work with graphics cards that have **less than 8 GB of VRAM**.
+
 Some mods, particularly the **Menyoo mod menu**, may interfere with OptiScaler and cause a white screen. If this happens, try disabling them.
 
 Ignore : portwatch-verify-jlzowovw7fau
