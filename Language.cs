@@ -29,6 +29,7 @@ internal sealed class Language {
         }catch(IOException){return false;}catch(UnauthorizedAccessException){return false;}
     }
     static readonly Dictionary<string,string> translations=new Dictionary<string,string>(StringComparer.Ordinal) {
+        {"Les cartes avec 8 Go de VRAM ou moins ne sont pas encore prises en charge.","Graphics cards with 8 GB of VRAM or less are not yet supported."},
         {"Multiplicateur","Multiplier"},
         {"Installer ×{0}","Install ×{0}"},
         {"Appliquer ×{0}","Apply ×{0}"},

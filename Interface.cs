@@ -117,6 +117,7 @@ internal sealed class Fenetre {
         Help(minimize,"Réduire");Help(quit,"Fermer");
         french.Click+=(s,e)=>Choose(false);english.Click+=(s,e)=>Choose(true);
         Caption(gpu,"Profil expérimental");
+        Caption(Find<TextBlock>("VramWarning"),"Les cartes avec 8 Go de VRAM ou moins ne sont pas encore prises en charge.");
         Caption(Find<TextBlock>("Heading"),"Multiplicateur");
         for(int i=2;i<=6;i++){
             int choice=i;

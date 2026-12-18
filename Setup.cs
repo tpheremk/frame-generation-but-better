@@ -22,7 +22,7 @@ using Pairs = System.Collections.Generic.Dictionary<string,string>;
 [assembly: AssemblyProduct("frame generation but better")]
 
 [assembly: AssemblyDescription("Installation et restauration du profil OptiScaler pour Vodka RDNA")]
-[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyVersion("1.2.1.0")]
 
 namespace ProfilRadeon {
 internal sealed class Package {
